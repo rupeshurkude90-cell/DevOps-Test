@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Twinkling Treats — handcrafted eggless cakes, brownies, cookies and chocolates.">
+  <title>Twinkling Treats | A Little Sweetness, A Little Magic</title>
+  <style>
+    :root {
+      --cream: #fffaf6;
+      --blush: #f7e8e7;
+      --rose: #bd8588;
+      --rose-dark: #8e5e62;
+      --ink: #403637;
+      --muted: #76696a;
+      --white: #fff;
+      --line: #eadcda;
+      --shadow: 0 14px 40px rgba(91, 61, 63, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--cream); color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif; line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .topbar {
+      background: var(--rose-dark); color: white; text-align: center;
+      padding: 8px 14px; font: 11px/1.5 Arial, sans-serif;
+      letter-spacing: 2px; text-transform: uppercase;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20; background: rgba(255,250,246,.95);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1180px; margin: auto; min-height: 78px; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { font-size: 27px; font-weight: bold; letter-spacing: 1px; color: var(--rose-dark); }
+    .brand small { display: block; text-align: center; font: 9px Arial,sans-serif; letter-spacing: 4px; }
+    .navlinks { display: flex; align-items: center; gap: 25px; font: 12px Arial,sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+    .navlinks a:hover { color: var(--rose); }
+    .menu-btn { display: none; border: 0; background: none; font-size: 25px; color: var(--ink); cursor: pointer; }
+    .hero {
+      min-height: 590px; display: grid; grid-template-columns: 1.05fr .95fr;
+      align-items: center; max-width: 1180px; margin: auto; padding: 65px 24px;
+      gap: 50px;
+    }
+    .eyebrow { color: var(--rose-dark); text-transform: uppercase; letter-spacing: 3px; font: 11px Arial,sans-serif; }
+    h1 { font-size: clamp(44px, 6vw, 76px); line-height: 1.05; font-weight: 400; margin: 18px 0; }
+    h1 em { color: var(--rose); }
+    .hero p { color: var(--muted); max-width: 470px; font-size: 17px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn {
+      display: inline-block; padding: 13px 23px; border: 1px solid var(--rose-dark);
+      background: var(--rose-dark); color: white; font: 11px Arial,sans-serif;
+      text-transform: uppercase; letter-spacing: 1.5px; cursor: pointer; transition: .2s;
+    }
+    .btn:hover { background: var(--ink); border-color: var(--ink); }
+    .btn.outline { background: transparent; color: var(--rose-dark); }
+    .btn.outline:hover { background: var(--rose-dark); color: white; }
+    .hero-art {
+      min-height: 430px; border-radius: 48% 48% 12px 12px; background:
+      radial-gradient(circle at 50% 42%, rgba(255,255,255,.75), transparent 42%),
+      linear-gradient(145deg, #f4dedd, #e8c9c6 55%, #d6adae);
+      display: grid; place-items: center; position: relative; overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .hero-art:before, .hero-art:after {
+      content: "✦"; position: absolute; color: rgba(255,255,255,.8); font-size: 45px;
+    }
+    .hero-art:before { top: 50px; left: 50px; }
+    .hero-art:after { bottom: 65px; right: 55px; font-size: 30px; }
+    .cake-illustration { font-size: clamp(130px, 20vw, 230px); filter: drop-shadow(0 20px 12px rgba(89,55,55,.18)); }
+    .art-note { position: absolute; bottom: 24px; left: 0; right: 0; text-align: center; color: #744f52; font-style: italic; }
+    section { padding: 82px 24px; }
+    .section-inner { max-width: 1120px; margin: auto; }
+    .section-head { text-align: center; margin: 0 auto 42px; max-width: 650px; }
+    .section-head h2 { font-size: clamp(32px, 4vw, 45px); font-weight: 400; margin: 8px 0; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about { background: var(--blush); }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; align-items: center; }
+    .about-card {
+      min-height: 330px; display: grid; place-items: center; border-radius: 8px;
+      background: linear-gradient(135deg,#f9f1ed,#e7c8c5); font-size: 120px;
+    }
+    .about-copy h2 { font-size: 43px; font-weight: 400; line-height: 1.15; margin: 12px 0 20px; }
+    .about-copy p { color: var(--muted); }
+    .products-grid, .catalogue-grid, .review-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    }
+    .product-card, .catalogue-card, .review {
+      background: white; border: 1px solid var(--line); box-shadow: var(--shadow);
+    }
+    .product-card { text-align: center; padding-bottom: 22px; }
+    .product-image {
+      min-height: 190px; display: grid; place-items: center;
+      background: linear-gradient(145deg,#f8eeea,#f0d9d7); font-size: 76px;
+    }
+    .product-card h3 { font-size: 21px; font-weight: 400; margin: 17px 8px 4px; }
+    .product-card p { color: var(--muted); font: 12px Arial,sans-serif; margin: 0 12px; }
+    .catalogue-card { padding: 28px 22px; text-align: center; }
+    .catalogue-card .icon { font-size: 40px; }
+    .catalogue-card h3 { font-size: 21px; font-weight: 400; margin: 10px 0; }
+    .catalogue-card p { color: var(--muted); font-size: 14px; }
+    .catalogue-card a { color: var(--rose-dark); font: 11px Arial,sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+    .testimonials { background: var(--blush); }
+    .review { padding: 27px; }
+    .stars { color: #b17b50; letter-spacing: 3px; }
+    .review p { color: var(--muted); font-style: italic; }
+    .review strong { font: 12px Arial,sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+    .careers-box {
+      background: white; border: 1px solid var(--line); padding: 38px;
+      display: flex; justify-content: space-between; align-items: center; gap: 25px;
+      box-shadow: var(--shadow);
+    }
+    .careers-box h2 { font-size: 34px; font-weight: 400; margin: 0 0 8px; }
+    .careers-box p { color: var(--muted); margin: 0; }
+    .contact { background: #f4e7e4; }
+    .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 55px; }
+    .contact-info h2 { font-size: 42px; font-weight: 400; line-height: 1.1; }
+    .contact-info p { color: var(--muted); }
+    .contact-form { display: grid; gap: 13px; }
+    .contact-form input, .contact-form textarea {
+      width: 100%; padding: 14px 15px; border: 1px solid #dfc9c6;
+      background: rgba(255,255,255,.8); outline: none; color: var(--ink);
+    }
+    .contact-form textarea { min-height: 120px; resize: vertical; }
+    footer { background: #443638; color: #f9eeee; padding: 32px 24px; text-align: center; }
+    footer .brand { color: #f4dedd; }
+    footer p { font: 11px Arial,sans-serif; letter-spacing: 1px; opacity: .8; }
+    .whatsapp {
+      position: fixed; right: 22px; bottom: 22px; z-index: 30; width: 54px; height: 54px;
+      border-radius: 50%; background: #278c57; color: white; display: grid; place-items: center;
+      font: bold 23px Arial,sans-serif; box-shadow: var(--shadow);
+    }
+    @media (max-width: 850px) {
+      .navlinks { display: none; position: absolute; top: 78px; left: 0; right: 0; padding: 22px; background: var(--cream); flex-direction: column; border-bottom: 1px solid var(--line); }
+      .navlinks.open { display: flex; }
+      .menu-btn { display: block; }
+      .hero, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 45px; }
+      .hero-art { min-height: 330px; }
+      .products-grid, .catalogue-grid, .review-grid { grid-template-columns: repeat(2, 1fr); }
+      .careers-box { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      section { padding: 62px 18px; }
+      .nav { padding: 10px 18px; }
+      .products-grid, .catalogue-grid, .review-grid { grid-template-columns: 1fr; }
+      .about-card { min-height: 240px; }
+      .careers-box { padding: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Handcrafted with love · 100% eggless delights · Pune</div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#home">twinkling treats<small>BAKED WITH LOVE</small></a>
+      <button class="menu-btn" aria-label="Open navigation" onclick="toggleMenu()">☰</button>
+      <div class="navlinks" id="navlinks">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About us</a>
+        <a href="#products" onclick="closeMenu()">Products</a>
+        <a href="#catalogues" onclick="closeMenu()">Catalogues</a>
+        <a href="#testimonials" onclick="closeMenu()">Testimonials</a>
+        <a href="#careers" onclick="closeMenu()">Careers</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <span class="eyebrow">A little sweetness, a little magic</span>
+        <h1>Made with love.<br><em>Remembered</em> forever.</h1>
+        <p>Thoughtfully handcrafted cakes and treats for your sweetest celebrations. Every bite is made to bring a little extra joy to your day.</p>
+        <div class="actions">
+          <a class="btn" href="#products">Explore our treats</a>
+          <a class="btn outline" href="#contact">Order with us</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Decorative cake illustration">
+        <div class="cake-illustration">🎂</div>
+        <div class="art-note">Sweet moments begin here</div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="section-inner about-grid">
+        <div class="about-card" aria-hidden="true">🧁</div>
+        <div class="about-copy">
+          <span class="eyebrow">Our story</span>
+          <h2>A treat for every little and big moment.</h2>
+          <p>Welcome to Twinkling Treats, where every creation is made with care, creativity and a whole lot of love. We believe desserts should taste wonderful and make life's special moments even sweeter.</p>
+          <p>From celebration cakes to everyday bites, our treats are handcrafted in small batches. We specialise in eggless bakes and love making each order feel personal.</p>
+          <a class="btn" href="#contact">Let's make it special</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="section-inner">
+        <div class="section-head">
+          <span class="eyebrow">Made fresh for you</span>
+          <h2>Our delicious range</h2>
+          <p>Discover something lovely for every craving and celebration.</p>
+        </div>
+        <div class="products-grid">
+          <article class="product-card"><div class="product-image">🎂</div><h3>Cakes</h3><p>Celebration cakes · Custom designs · Tea cakes</p></article>
+          <article class="product-card"><div class="product-image">🍫</div><h3>Brownies</h3><p>Rich, fudgy and chocolate-loaded</p></article>
+          <article class="product-card"><div class="product-image">🍪</div><h3>Cookies</h3><p>Crunchy, buttery and freshly baked</p></article>
+          <article class="product-card"><div class="product-image">🍬</div><h3>Chocolates</h3><p>Handcrafted bites for gifting and sharing</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogues" class="about">
+      <div class="section-inner">
+        <div class="section-head">
+          <span class="eyebrow">Find your favourite</span>
+          <h2>Our catalogues</h2>
+          <p>Browse our collections and get in touch to place a customised order.</p>
+        </div>
+        <div class="catalogue-grid">
+          <article class="catalogue-card"><div class="icon">🎂</div><h3>Cake Collection</h3><p>Classic flavours, celebration cakes and custom creations.</p><a href="#contact">Request catalogue →</a></article>
+          <article class="catalogue-card"><div class="icon">🍪</div><h3>Cookies & Brownies</h3><p>Everyday treats, dessert boxes and sharing packs.</p><a href="#contact">Request catalogue →</a></article>
+          <article class="catalogue-card"><div class="icon">🍫</div><h3>Chocolate Collection</h3><p>Handcrafted chocolates and sweet gifting options.</p><a href="#contact">Request catalogue →</a></article>
+          <article class="catalogue-card"><div class="icon">🎁</div><h3>Bulk & Gifting</h3><p>Thoughtful treats for events, teams and celebrations.</p><a href="#contact">Enquire now →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+      <div class="section-inner">
+        <div class="section-head">
+          <span class="eyebrow">Kind words</span>
+          <h2>Sweet words from our customers</h2>
+          <p>Every order means the world to us. Here are a few words from our happy customers.</p>
+        </div>
+        <!-- Replace these sample testimonials with genuine customer feedback before publishing. -->
+        <div class="review-grid">
+          <article class="review"><div class="stars">★★★★★</div><p>“The cake was beautiful, fresh and absolutely delicious. Everyone loved it!”</p><strong>— Happy customer</strong></article>
+          <article class="review"><div class="stars">★★★★★</div><p>“Such lovely presentation and attention to detail. Will definitely order again.”</p><strong>— Happy customer</strong></article>
+          <article class="review"><div class="stars">★★★★★</div><p>“A perfect treat for our celebration. You can feel the care in every bite.”</p><strong>— Happy customer</strong></article>
+          <article class="review"><div class="stars">★★★★★</div><p>“Delicious, fresh and beautifully packed. Highly recommended!”</p><strong>— Happy customer</strong></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="careers">
+      <div class="section-inner careers-box">
+        <div><span class="eyebrow">Grow with us</span><h2>Be part of our sweet story.</h2><p>Interested in baking, decorating, packaging or joining our team? We'd love to hear from you.</p></div>
+        <a class="btn" href="mailto:YOUR_EMAIL@example.com?subject=Careers%20at%20Twinkling%20Treats">Explore opportunities</a>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section-inner contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow">Let's connect</span>
+          <h2>Have a sweet idea in mind?</h2>
+          <p>Tell us about your celebration, preferred flavour or gifting requirement. We'll be happy to help you make it special.</p>
+          <p><strong>Location:</strong> Pune, Maharashtra</p>
+          <p><strong>WhatsApp:</strong> Add your business number below</p>
+          <p><strong>Email:</strong> YOUR_EMAIL@example.com</p>
+          <p><strong>Instagram:</strong> @YOUR_INSTAGRAM_HANDLE</p>
+        </div>
+        <form class="contact-form" onsubmit="sendEnquiry(event)">
+          <input id="name" type="text" placeholder="Your name" required>
+          <input id="email" type="email" placeholder="Your email address" required>
+          <input id="phone" type="tel" placeholder="Phone / WhatsApp number">
+          <textarea id="message" placeholder="Tell us what you're looking for..." required></textarea>
+          <button class="btn" type="submit">Send enquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand">twinkling treats</div>
+    <p>HANDCRAFTED WITH LOVE · PUNE, INDIA</p>
+    <p>© <span id="year"></span> Twinkling Treats. All rights reserved.</p>
+  </footer>
+
+  <!-- Replace 91XXXXXXXXXX with your WhatsApp number, including country code, without + or spaces. -->
+  <a class="whatsapp" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">✆</a>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('navlinks').classList.toggle('open');
+    }
+    function closeMenu() {
+      document.getElementById('navlinks').classList.remove('open');
+    }
+    function sendEnquiry(event) {
+      event.preventDefault();
+      // Replace this with your business email address.
+      const businessEmail = 'YOUR_EMAIL@example.com';
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent('Website enquiry - Twinkling Treats');
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nEnquiry:\n${message}`
+      );
+      window.location.href = `mailto:${businessEmail}?subject=${subject}&body=${body}`;
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
